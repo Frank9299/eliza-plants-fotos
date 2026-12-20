@@ -11,4 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Llamar al servidor
-        run: curl -fsS --max-time 50 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" https://elizaplantsvivero.vercel.app/api/programadas
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl -fsS --max-time 50 -H "Authorization: Bearer $CRON_SECRET" https://elizaplantsvivero.vercel.app/api/programadas

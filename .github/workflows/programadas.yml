@@ -1,17 +1,1 @@
-name: Notificaciones programadas
-on:
-  schedule:
-    - cron: "*/5 * * * *"
-  workflow_dispatch:
-concurrency:
-  group: programadas
-  cancel-in-progress: false
-jobs:
-  enviar:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Llamar al servidor
-        env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: |
-          curl -fsS --max-time 50 -H "Authorization: Bearer $CRON_SECRET" https://elizaplantsvivero.vercel.app/api/programadas
+{"name":"Notificaciones programadas","on":{"schedule":[{"cron":"*/5 * * * *"}],"workflow_dispatch":{}},"concurrency":{"group":"programadas","cancel-in-progress":false},"jobs":{"enviar":{"runs-on":"ubuntu-latest","steps":[{"name":"Llamar al servidor","env":{"CRON_SECRET":"${{ secrets.CRON_SECRET }}"},"run":"curl -fsS --max-time 50 -H \"Authorization: Bearer $CRON_SECRET\" https://elizaplantsvivero.vercel.app/api/programadas"}]}}}
